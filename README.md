@@ -7,10 +7,6 @@ The application enables recruiters to manage users, authenticate securely, uploa
 
 ---
 
-## 🌐 Live Demo
-
-[Visit TalentLens Application](https://resume-ranking-frontend-kohf.onrender.com)
-
 ## 📂 GitHub Repository
 
 [View TalentLens Repository](https://github.com/pratiksha-bawaskar/talentlens-resume-analyzer)
@@ -241,16 +237,6 @@ Use the actual start script defined in the frontend `package.json`. If the proje
 - Centralized API request routing through API Gateway
 
 Authentication and authorization behavior depends on the implemented security configuration of the individual services.
-
----
-
-## 🚀 Deployment
-
-The application is deployed using Render.
-
-The frontend and backend services are deployed as separate application components. The frontend communicates with the backend through the configured API Gateway endpoint.
-
-[Open Live Application](https://resume-ranking-frontend-kohf.onrender.com)
 
 ---
 
