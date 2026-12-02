@@ -1,222 +1,273 @@
-```markdown
-# TalentLens  
+# TalentLens
 ### Recruiter-Focused Resume Analysis and Candidate Ranking Platform
 
----
+TalentLens is a recruiter-focused resume analysis and candidate ranking platform built using **React, Java, Spring Boot Microservices, and MySQL**.
 
-## 📖 Project Overview
-TalentLens  is a recruiter-focused resume analysis and candidate ranking platform built using **React** and **Spring Boot Microservices**.  
-It enables recruiters to create users, authenticate via JWT, upload resumes, extract text, analyze resumes, calculate ATS-style scores, rank candidates, and manage candidate information in a centralized dashboard.
+The application enables recruiters to manage users, authenticate securely, upload PDF resumes, extract resume text, analyze candidate information, calculate ATS-style scores, rank candidates, and manage candidate records through a centralized dashboard.
 
 ---
 
-## 🚀 Live Demo
-[TalentLens Application](https://resume-ranking-frontend-kohf.onrender.com)
+## 🌐 Live Demo
 
----
+[Visit TalentLens Application](https://resume-ranking-frontend-kohf.onrender.com)
 
 ## 📂 GitHub Repository
-[Talentlens Resume Analyzer](https://github.com/pratiksha-bawaskar/smart-ai-resume-analyzer)
+
+[View TalentLens Repository](https://github.com/pratiksha-bawaskar/talentlens-resume-analyzer)
 
 ---
 
-## ✨ Features
-- JWT authentication  
-- User creation & login  
-- Persistent user session  
-- PDF resume upload  
-- Resume text extraction using Apache PDFBox  
-- Resume analysis  
-- ATS-style scoring  
-- Candidate ranking  
-- Candidate search & filtering  
-- Candidate details view  
-- Candidate status management  
-- Report download  
-- API Gateway routing  
-- Eureka service discovery  
-- MySQL persistence  
-- Render deployment  
-- TalentLens Copilot UI  
+## ✨ Key Features
+
+### 🔐 Authentication and User Management
+- User registration and login
+- JWT-based authentication
+- Persistent user session
+- Secure access to protected application resources
+
+### 📄 Resume Management
+- Upload PDF resumes
+- Extract resume text using Apache PDFBox
+- Process and analyze resume information
+- Manage candidate information
+
+### 📊 Resume Analysis and Candidate Ranking
+- ATS-style resume scoring
+- Candidate ranking based on calculated scores
+- Candidate search and filtering
+- Detailed candidate information view
+- Candidate status management
+- Download candidate reports
+
+### 🏗️ Microservices Architecture
+- API Gateway for routing client requests
+- Eureka Server for service registration and discovery
+- Separate User, Resume, and Ranking services
+- REST API communication between application components
+
+### 🖥️ Recruiter Dashboard
+- Centralized candidate management
+- Resume analysis results
+- Candidate ranking overview
+- TalentLens dashboard interface
 
 ---
 
-## 🛠 Technology Stack
+## 🛠️ Technology Stack
 
-**Frontend**
-- React.js  
-- JavaScript  
-- Axios  
-- CSS  
-- Framer Motion  
-- React Icons  
+### Frontend
+- React.js
+- JavaScript
+- Axios
+- CSS
+- Framer Motion
+- React Icons
 
-**Backend**
-- Java  
-- Spring Boot  
-- Spring Boot Microservices  
-- Spring Cloud Eureka  
-- Spring Cloud API Gateway  
-- REST APIs  
-- JWT Authentication  
+### Backend
+- Java
+- Spring Boot
+- Spring Boot Microservices
+- Spring Cloud API Gateway
+- Spring Cloud Netflix Eureka
+- Spring Web
+- REST APIs
+- JWT Authentication
 
-**Database**
-- MySQL  
+### Database
+- MySQL
 
-**Resume Processing**
-- Apache PDFBox  
+### Resume Processing
+- Apache PDFBox
 
-**Deployment**
-- Render  
+### Deployment
+- Render
 
 ---
 
-## 🏗 System Architecture
+## 🏗️ System Architecture
+
+TalentLens follows a microservices architecture in which application functionality is divided into independent services.
+
 ```text
-                    React Frontend
-                          ↓
-                     API Gateway
-                          ↓
-          ┌───────────────┼───────────────┐
-          ↓               ↓               ↓
-     User Service    Resume Service   Ranking Service
-          │               │               │
-          └───────────────┼───────────────┘
-                          ↓
-                    MySQL Database
+                     React Frontend
+                           |
+                           v
+                      API Gateway
+                           |
+          +----------------+----------------+
+          |                |                |
+          v                v                v
+     User Service     Resume Service   Ranking Service
+          |                |                |
+          +----------------+----------------+
+                           |
+                           v
+                      MySQL Database
 
-                    Eureka Server
-              (Service Registration /
-                 Service Discovery)
 
+                      Eureka Server
+                (Service Registration
+                  and Discovery)
 ```
 
-## 🔄 Application Flow
+### Microservices Overview
 
-Recruiter Login  
-        ↓  
-Upload Resume  
-        ↓  
-Resume Service  
-        ↓  
-PDF Text Extraction  
-        ↓  
-Resume Analysis  
-        ↓  
-ATS-style Score  
-        ↓  
-Candidate Ranking  
-        ↓  
-Candidate Details  
-        ↓  
-Recruiter Status Update  
+**1. API Gateway**
 
----
+- Acts as the entry point for frontend requests.
+- Routes requests to the appropriate backend services.
 
-## 🖼 Application Screenshots
-![Login](screenshots/login.jpeg)  
-![Create User](screenshots/Create_User.jpeg)  
-![Main Page](screenshots/Main_Page.jpeg)  
-![TalentLens Dashboard](screenshots/TalentLens_Dashboard.jpeg)  
-![TalentLens Copilot](screenshots/TalentLens_Copilot.jpeg)  
+**2. Eureka Server**
 
----
+- Provides service registration and discovery.
+- Allows registered microservices to locate one another.
 
-## 📊 Candidate Analysis
-- Resumes are uploaded in PDF format.  
-- Apache PDFBox extracts text.  
-- Rule/keyword-based ATS-style scoring is applied.  
-- Candidates are ranked based on scores.  
-- Recruiters can filter, search, and update candidate statuses.  
+**3. User Service**
+
+- Handles user creation and login.
+- Manages authentication-related functionality.
+
+**4. Resume Service**
+
+- Handles PDF resume uploads.
+- Extracts resume text using Apache PDFBox.
+- Processes resume information.
+
+**5. Ranking Service**
+
+- Handles ATS-style scoring.
+- Calculates candidate rankings.
+- Supports candidate-related ranking operations.
+
+**6. MySQL Database**
+
+- Provides persistent storage for application data.
 
 ---
 
-## ⚙️ Microservice Responsibilities
+## 🔄 Application Workflow
 
-**User Service**
-- User registration  
-- User login  
-- JWT generation  
-- User management  
-
-**Resume Service**
-- Resume upload  
-- PDF text extraction  
-- Resume analysis  
-- Score calculation  
-- Candidate information  
-- Candidate status management  
-
-**Ranking Service**
-- Candidate ranking  
-- Ranking reports  
-- Candidate ordering based on score  
-
-**API Gateway**
-- Centralized backend entry point  
-- Request routing to microservices  
-
-**Eureka**
-- Service registration  
-- Service discovery  
-- Dynamic service communication  
+1. Recruiter opens the TalentLens application.
+2. Recruiter registers or logs in.
+3. JWT authentication is used for protected requests.
+4. Recruiter uploads a PDF resume.
+5. Resume Service extracts text using Apache PDFBox.
+6. Resume information is processed for analysis.
+7. Ranking Service calculates ATS-style scores and candidate rankings.
+8. Recruiter views candidate information and ranking results on the dashboard.
+9. Recruiter can search, filter, manage candidate status, and download reports.
 
 ---
 
-## 🔐 Authentication
-- JWT-based authentication  
-- Secure login flow  
-- Persistent user sessions stored in localStorage  
+## 📁 Project Structure
+
+The project is organized into frontend and backend microservice components.
+
+```text
+talentlens-resume-analyzer/
+│
+├── frontend/
+│
+├── backend/
+│   ├── api-gateway/
+│   ├── eureka-server/
+│   ├── user-service/
+│   ├── resume-service/
+│   └── ranking-service/
+│
+└── README.md
+```
+
+*Note: This is a logical overview of the architecture. Update folder names to match the actual repository structure.*
 
 ---
 
-## 📄 Resume Processing
-- PDF resumes uploaded via frontend  
-- Apache PDFBox extracts text  
-- Rule-based ATS scoring applied  
-- Candidate details stored in MySQL  
+## ⚙️ Application Setup
+
+### Prerequisites
+
+- Java Development Kit (JDK)
+- Node.js and npm
+- MySQL
+- Git
+- Maven
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pratiksha-bawaskar/talentlens-resume-analyzer.git
+cd talentlens-resume-analyzer
+```
+
+### 2. Configure the Database
+
+- Make sure MySQL is running.
+- Create the required database.
+- Configure the database URL, username, and password in the relevant service configuration files.
+
+Do not commit actual database passwords or secret credentials to GitHub.
+
+### 3. Start the Backend Services
+
+Start the backend services according to their configuration and dependency order.
+
+A typical startup order is:
+
+1. Eureka Server
+2. API Gateway
+3. User Service
+4. Resume Service
+5. Ranking Service
+
+Ensure that each service is configured with the correct database and service-discovery settings.
+
+### 4. Start the Frontend
+
+Open a separate terminal in the frontend directory:
+
+```bash
+npm install
+npm start
+```
+
+Use the actual start script defined in the frontend `package.json`. If the project uses Vite, use `npm run dev` instead.
 
 ---
 
-## 📈 Ranking
-- Candidates ranked based on ATS-style scores  
-- Ranking Service provides ordered candidate lists  
-- Recruiters can view ranking reports  
+## 🔒 Security
+
+- JWT-based authentication
+- Protected application requests
+- Centralized API request routing through API Gateway
+
+Authentication and authorization behavior depends on the implemented security configuration of the individual services.
 
 ---
 
-## 🧪 Testing
-The application has been tested using:  
-- Local development environment  
-- REST API testing  
-- Postman  
-- Browser testing  
-- Cloud/deployment testing  
+## 🚀 Deployment
 
----
+The application is deployed using Render.
 
-## ☁️ Deployment
-Deployed on **Render** with the following components:  
-- React frontend  
-- API Gateway  
-- User Service  
-- Resume Service  
-- Ranking Service  
-- Eureka Discovery Server  
+The frontend and backend services are deployed as separate application components. The frontend communicates with the backend through the configured API Gateway endpoint.
+
+[Open Live Application](https://resume-ranking-frontend-kohf.onrender.com)
 
 ---
 
 ## 🔮 Future Enhancements
-- Job Description based resume matching  
-- Job-specific candidate scoring  
-- Automatic candidate email notifications  
-- Advanced AI/ML-based resume analysis  
-- Recruiter analytics and hiring insights  
-- Role-based access control  
+
+- Advanced resume analysis capabilities
+- Improved candidate filtering
+- Enhanced reporting and analytics
+- Additional recruiter dashboard features
+- Improved application security
+- Expanded automated testing
 
 ---
 
 ## 👩‍💻 Author
-**Pratiksha Bawaskar**  
-Java Full Stack Developer | Spring Boot | React | Microservices
-```
+
+**Pratiksha Bawaskar**
+
+- GitHub: [pratiksha-bawaskar](https://github.com/pratiksha-bawaskar)
+- Portfolio: [Visit My Portfolio](https://pratikshab-portfolio.netlify.app/)
